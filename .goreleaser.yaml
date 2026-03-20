@@ -1,0 +1,82 @@
+version: 2
+project_name: meshmud
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: linux-amd64
+    main: ./cmd
+    goos: [linux]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: ["-trimpath"]
+    ldflags: ["-s -w"]
+
+  - id: linux-arm64
+    main: ./cmd
+    goos: [linux]
+    goarch: [arm64]
+    env: [CGO_ENABLED=0]
+    flags: ["-trimpath"]
+    ldflags: ["-s -w"]
+
+  - id: windows-amd64
+    main: ./cmd
+    goos: [windows]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: ["-trimpath"]
+    ldflags: ["-s -w"]
+
+  - id: darwin-amd64
+    main: ./cmd
+    goos: [darwin]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: ["-trimpath"]
+    ldflags: ["-s -w"]
+
+  - id: darwin-arm64
+    main: ./cmd
+    goos: [darwin]
+    goarch: [arm64]
+    env: [CGO_ENABLED=0]
+    flags: ["-trimpath"]
+    ldflags: ["-s -w"]
+
+archives:
+  - id: all
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+      - goos: darwin
+        formats: [zip]
+
+nfpms:
+  - id: deb-packages
+    package_name: meshmud
+    ids: [linux-amd64, linux-arm64]
+    formats: [deb]
+    maintainer: "Kai Shimizu <me@rikonardo.com>"
+    description: "Meshtastic Multiplexer Daemon"
+    license: MIT
+    bindir: /usr/bin
+    contents:
+      - src: packaging/config.toml
+        dst: /etc/meshmud/config.toml
+        type: config|noreplace
+        file_info:
+          mode: 0644
+
+      - src: packaging/meshmud.service
+        dst: /usr/lib/systemd/system/meshmud.service
+        file_info:
+          mode: 0644
+
+checksum:
+  name_template: "{{ .ProjectName }}_checksums.txt"
+  algorithm: sha256

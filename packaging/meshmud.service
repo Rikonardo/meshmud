@@ -1,0 +1,14 @@
+[Unit]
+Description=Meshtastic Multiplexer Daemon
+After=network.target
+StartLimitIntervalSec=60s
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/meshmud start-daemon -config /etc/meshmud/config.toml
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

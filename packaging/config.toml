@@ -1,0 +1,13 @@
+#[[uplink.serial]]
+#id = "main-node"
+#device = "/dev/ttyUSB0"
+
+#[[downlink.tcp]]
+#uplink = "main-node"
+#address = "0.0.0.0:4403"
+#mesh_packet_buffer = 300
+
+#[[downlink.http]]
+#uplink = "main-node"
+#address = "0.0.0.0:8000"
+#mesh_packet_buffer = 100
