@@ -38,13 +38,15 @@ sudo systemctl enable meshmud
 
 ### Manual
 
-You can also install meshmud by downloading a build for your platform from [releases page](https://github.com/Rikonardo/meshmud/releases), or by installing it through go toolchain:
+You can also install meshmud by downloading a build for your platform from [releases page](https://github.com/Rikonardo/meshmud/releases), or by building from source using go toolchain:
 
 ```shell
-go install github.com/Rikonardo/meshmud@latest
+git clone https://github.com/Rikonardo/meshmud.git
+cd meshmud
+go build -o meshmud ./cmd
 ```
 
-This type of installs only provides the meshmud binary, which you can run manually with `meshmud start-daemon` command.
+This type of installs only provides the meshmud binary, which you can run manually with `./meshmud start-daemon` command.
 
 ## Configuration
 
